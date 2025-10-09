@@ -2,11 +2,19 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_view_report"
+        android:title="View Report"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_export_csv"
-        android:title="Export as CSV"
+        android:title="Export All as CSV"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_export_pdf"
-        android:title="Export as PDF"
+        android:title="Export All as PDF"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_clear_data"
+        android:title="Clear All Data"
         app:showAsAction="never" />
 </menu>

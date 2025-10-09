@@ -40,11 +40,13 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy", Locale.getDefault());
         holder.tvDate.setText(dateFormat.format(new Date(transaction.getDate())));
 
-        if (transaction.getType().equals("Income")) {
-            holder.tvAmount.setText(String.format(Locale.getDefault(), "+$%.2f", transaction.getAmount()));
+        if (transaction.getType().equalsIgnoreCase("Income")) {
+            // Changed from $ to ₹
+            holder.tvAmount.setText(String.format(Locale.getDefault(), "+ ₹%.2f", transaction.getAmount()));
             holder.tvAmount.setTextColor(ContextCompat.getColor(context, android.R.color.holo_green_dark));
         } else {
-            holder.tvAmount.setText(String.format(Locale.getDefault(), "-$%.2f", transaction.getAmount()));
+            // Changed from $ to ₹
+            holder.tvAmount.setText(String.format(Locale.getDefault(), "- ₹%.2f", transaction.getAmount()));
             holder.tvAmount.setTextColor(ContextCompat.getColor(context, android.R.color.holo_red_dark));
         }
     }
@@ -54,7 +56,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         return transactionList.size();
     }
 
-    static class TransactionViewHolder extends RecyclerView.ViewHolder {
+    public static class TransactionViewHolder extends RecyclerView.ViewHolder {
         TextView tvCategory, tvDate, tvAmount;
 
         public TransactionViewHolder(@NonNull View itemView) {
